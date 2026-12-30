@@ -1,0 +1,4 @@
+interface:
+  display_name: "岁笺 · 羊年红包封面"
+  short_description: "套用羊年红包模板，制作离线预览、祝福贺卡和配方，提取原版动态视频"
+  default_prompt: "用 $hongbao-studio 做一份「青山共月」羊年红包封面试样，祝福用「岁岁平安」，另附这款的原版 MP4。"

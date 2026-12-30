@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#b6e3ff">
+<meta name="description" content="岁笺 · 羊年红包封面。用自己的画制作封面，预览红包与气泡，下载动态 MP4、纯图或新春贺卡。">
+<title>岁笺 · 羊年红包封面 | Quizwink</title>
+<link rel="icon" href="{{ui/mark.svg}}">
+<style>/*STUDIO_STYLE*/</style>
+</head>
+<body>
+<div class="sky" aria-hidden="true">
+  <img class="cloud left" src="{{ui/cloud.svg}}" alt="">
+  <img class="cloud right" src="{{ui/cloud.svg}}" alt="">
+  <svg class="birds" viewBox="0 0 194 82"><path d="M16 55q16-5 29 9c3-11 13-20 24-22M91 22q14-2 24 10 5-13 22-15M142 60q10-1 16 6 4-11 16-12"/></svg>
+  <svg class="mail" viewBox="0 0 130 106">
+    <defs><linearGradient id="mail-red" x2=".3" y2="1"><stop stop-color="#ff8b4a"/><stop offset="1" stop-color="#e53521"/></linearGradient></defs>
+    <path d="M5 82q28 8 39-10t-4-9 11 14q15 2 29-25" fill="none" stroke="white" stroke-width="2.5" stroke-dasharray="4 6"/>
+    <g transform="translate(53 13) rotate(-18 33 23)">
+      <rect width="66" height="48" rx="9" fill="url(#mail-red)" stroke="#fff" stroke-width="3.5"/>
+      <path d="M2 15Q34 51 64 15V9Q63 2 56 2H10Q2 2 2 9Z" fill="#ff7852"/>
+      <path d="M2 15Q34 51 64 15" fill="none" stroke="#ffdf97" stroke-width="2"/>
+      <circle cx="33" cy="31" r="9" fill="#ffcf41" stroke="#fff1a7" stroke-width="2"/>
+    </g>
+    <path d="M20 26q11 0 12-13 1 12 12 13-11 1-12 13-1-12-12-13" fill="#fff"/>
+  </svg>
+</div>
+<div class="wrap">
+<header>
+  <div class="brand"><a href="<!--HOME-->" title="返回 Quizwink 开源工具箱" aria-label="Quizwink 开源工具箱">
+    <img src="{{ui/mark.svg}}" alt="" width="39" height="39"><span>Quizwink</span></a><b>岁笺</b>
+  </div>
+  <nav aria-label="工具与帮助">
+    <button id="import"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V3m-5 5 5-5 5 5M4 15v5h16v-5"/></svg>导入配方</button>
+    <button id="showSkill"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4c0 5-3 8-8 8 5 0 8 3 8 8 0-5 3-8 8-8-5 0-8-3-8-8ZM19 2v5M16.5 4.5h5M19 17v4m-2-2h4"/></svg>安装 Skill</button>
+    <button id="showHelp"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M9 9a3 3 0 1 1 4.6 2.6q-1.6 1-1.6 2.3M12 17h.01"/></svg>制作须知</button>
+    <label class="languages">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.3" ry="9.5"/><path d="M3 12h18"/></svg>
+      <span id="languageName">简体中文</span>
+      <select id="language" aria-label="语言" title="请选择语言">
+        <option value="zh-CN" lang="zh-CN">简体中文</option>
+        <option value="zh-Hant" lang="zh-Hant">繁體中文</option>
+        <option value="en" lang="en">English</option>
+        <option value="ja" lang="ja">日本語</option>
+      </select>
+    </label>
+    <a class="github" href="https://github.com/taorobotics/hongbao-studio" target="_blank" rel="noopener noreferrer" title="在 GitHub 查看岁笺" aria-label="岁笺 GitHub"><img src="{{ui/github.svg}}" width="20" height="20" alt=""><span>GitHub</span></a>
+  </nav>
+</header>
+<main>
+  <div id="error" role="alert"></div>
+  <div class="intro">
+    <div class="headline">
+      <svg class="twinkle" aria-hidden="true" viewBox="0 0 52 52"><path d="M27 9c3 13 5 16 18 19-13 2-15 6-18 19-3-13-6-17-19-19C21 25 24 22 27 9Z" fill="#ffc94b" stroke="white" stroke-width="3"/><path d="M8 0Q9 7 16 8Q9 9 8 16Q7 9 0 8Q7 7 8 0Z" fill="white"/></svg>
+      <h1>羊年红包封面</h1>
+      <svg class="rays" aria-hidden="true" viewBox="0 0 48 48"><path d="M7 20 14 5M19 26l16-12M26 37l14-1"/></svg>
+    </div>
+    <p>用自己的画，或让 AI 画一张。写上祝福，看看拆红包的样子。</p>
+  </div>
+  <div class="toolbar">
+    <div class="modes" id="modes" role="group" aria-label="图录预览方式"></div>
+    <button class="primary" id="generate" aria-haspopup="dialog" disabled>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5q1 7 8 8-7 1-8 8-1-7-8-8 7-1 8-8Zm9-4q.4 4 4.5 4.5Q18.4 6 18 10q-.4-4-4.5-4.5Q17.6 5 18 1Zm2 14q.25 3 3 3-2.75 0-3 3-.25-3-3-3 2.75 0 3-3Z"/></svg>
+      AI 生成封面
+    </button>
+    <aside class="service-links" aria-label="赞助商快捷入口">
+      <a href="#sponsors">赞助商 · LinoRoute</a>
+      <a href="https://linoroute.com/" target="_blank" rel="sponsored noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 7-5 5 5 5m10-10 5 5-5 5m-3-13-4 16"/></svg>API 中转站</a>
+      <a href="https://shop.linoroute.com/" target="_blank" rel="sponsored noopener noreferrer" aria-describedby="membership-note" title="暂不支持在中国大陆购买或使用"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M2 10h20M6 15h4"/></svg>AI 会员代充</a>
+    </aside>
+  </div>
+  <div class="gallery" id="gallery"></div>
+  <div id="motionGallery" class="gallery" hidden></div>
+  <template id="motionTemplate">
+    <article class="clip">
+      <button class="playback">
+        <video muted playsinline loop preload="none" aria-hidden="true"></video>
+        <img alt="" hidden>
+        <span class="transport" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path class="play" d="M7 4v16l13-8Z"/><path class="pause" d="M6 5h4v14H6zm8 0h4v14h-4Z"/></svg>
+          <span>0:03</span>
+        </span>
+      </button>
+      <div class="caption">
+        <div><h2 class="title"></h2><span class="material"></span></div>
+        <div class="clipFiles">
+          <button class="apply"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v13m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>下载 MP4</button>
+          <button class="getGif">下载预览 GIF</button>
+        </div>
+      </div>
+    </article>
+  </template>
+  <p id="sceneNote" aria-live="polite">2027 丁未羊年。示例画稿由 AI 生成，供设计参考。</p>
+  <aside id="sponsors" aria-labelledby="sponsorLabel">
+    <h2 id="sponsorLabel">赞助商 · LinoRoute</h2>
+    <div class="partners">
+      <a href="https://linoroute.com/" target="_blank" rel="sponsored noopener noreferrer">
+        <img src="{{ui/linoroute-gateway.svg}}" width="440" height="192" loading="lazy" alt="LinoRoute API Gateway">
+        <h3>API 中转站</h3>
+        <p>用一个接口为网站、插件或自动化工具接入 GPT、Claude 和 Gemini 等模型。</p>
+        <small>按用量计费，无需订阅 AI 会员。</small>
+        <span>查看接入方式 ↗</span>
+      </a>
+      <a href="https://shop.linoroute.com/" target="_blank" rel="sponsored noopener noreferrer" aria-describedby="membership-note">
+        <img src="{{ui/linoroute-membership.svg}}" width="440" height="192" loading="lazy" alt="LinoRoute Membership">
+        <h3>AI 会员代充</h3>
+        <p>开通或续费 ChatGPT、Claude 或 Gemini 会员，用于编程、写作和设计。</p>
+        <small id="membership-note">暂不支持在中国大陆购买或使用。</small>
+        <span>查看会员套餐 ↗</span>
+      </a>
+    </div>
+  </aside>
+</main>
+<footer>
+  <span>岁笺 · 2027 丁未羊年</span>
+  <a href="<!--HOME-->">Quizwink 开源工具箱</a>
+  <a href="https://cover.weixin.qq.com/cgi-bin/mmcover-bin/readtemplate?t=page/index.html#/doc?page=design" target="_blank" rel="noopener noreferrer">微信官方制作规范 ↗</a>
+</footer>
+</div>
+<dialog id="edit" aria-labelledby="editTitle">
+  <div class="desk">
+    <div class="heading">
+      <h2 id="editTitle" tabindex="-1" autofocus></h2>
+      <button id="replace" aria-label="换自己的画">换自己的画</button>
+      <button class="restore" id="reset" aria-label="重置为默认画稿与配方">重置</button>
+      <button class="close" aria-label="关闭试样">×</button>
+    </div>
+    <div class="preview">
+      <div class="modes" id="editorModes" role="group" aria-label="切换预览场景"></div>
+      <canvas id="preview" width="957" height="1278" role="img" aria-label="当前作品预览"></canvas>
+    </div>
+    <div class="controls">
+      <p id="tip"></p>
+      <div class="field">
+        <span id="count" style="float:right"></span><label for="wish">祝福语</label>
+        <input type="text" id="wish" value="" maxlength="48" autocomplete="off" aria-describedby="count wishError" placeholder="输入 1 至 12 个字">
+        <p id="wishError" role="alert"></p>
+      </div>
+      <div class="sliders">
+        <div><div class="line"><label for="space">顶部留白</label><output for="space" id="sOut"></output></div><input type="range" id="space" min="0" max="35"></div>
+        <div><div class="line"><label for="zoom">缩放</label><output for="zoom" id="zOut"></output></div><input type="range" id="zoom" min="100" max="180"></div>
+        <div><div class="line"><label for="x">左右取景</label><output for="x" id="xOut"></output></div><input type="range" id="x" min="0" max="100"></div>
+        <div><div class="line"><label for="y">上下取景</label><output for="y" id="yOut"></output></div><input type="range" id="y" min="0" max="100"></div>
+      </div>
+      <p class="hint">配方不含原画。请在微信里核对实际遮挡位置。</p>
+    </div>
+    <div class="delivery">
+      <div class="line"><span id="status"></span><button id="saveRecipe">保存配方 JSON</button></div>
+      <div class="actions"><button class="primary" id="cover">下载纯图封面</button><button class="ghost" id="card">下载带字贺卡</button></div>
+      <p id="editNote" role="status"></p>
+    </div>
+  </div>
+  <div id="attach" class="info">
+    <div class="sectionTitle"><h2 id="attachTitle">补上原画</h2><button class="close" aria-label="取消导入">×</button></div>
+    <p id="attachSummary"></p>
+    <p>配方只保存文字和构图。选取当时使用的 JPG、PNG 或 WebP 原图（最多 15 MiB），即可继续编辑。关闭此窗口会保留原来的试样。</p>
+    <button id="attachFile" class="primary">选择原图并应用配方</button>
+    <p id="attachNote" role="status"></p>
+  </div>
+  <input id="artFile" type="file" accept="image/png,image/jpeg,image/webp" hidden>
+</dialog>
+<dialog id="help" class="info" aria-labelledby="helpTitle">
+  <div class="sectionTitle"><h2 id="helpTitle">制作须知</h2><button class="close" aria-label="关闭须知">×</button></div>
+  <h3>换一张自己的画</h3>
+  <p>打开任意一款，可替换整张 JPG、PNG 或 WebP 原画（最多 15 MiB）。放大后可调整取景。图片在本机处理，关闭页面前请保存配方和图片。</p>
+  <h3>用 AI 画新封面</h3>
+  <p>点「AI 生成封面」，选择画风、填写画面描述，再输入有生图权限的 API Key。生成可能计费。请确认服务商和模型，密钥不要发给 AI 助手。先保存原图，再点「调整并下载」检查构图。无法直连时，可运行源码包中的 tools/local_studio.py。</p>
+  <h3>把画稿和祝福分开</h3>
+  <p>拆红包、聊天气泡仅模拟遮挡和裁切。封面 JPG 为 957 × 1278 像素，最多 500,000 字节。想把祝福语印给亲友看，选「下载带字贺卡」。</p>
+  <h3>下载动态封面</h3>
+  <p>选择「动态」，点画面播放或暂停。原版 MP4 为 960 × 1280 像素、24 帧/秒、3 秒静音视频，不套用你的画稿或祝福。GIF 仅供预览。想制作自己的动画，可在源码包里修改绘制脚本。</p>
+  <h3>在微信里使用</h3>
+  <p>公开样稿只供试排，换字换色仍可能与已发布封面雷同。请准备有权使用的独立创作及证明材料，在<a href="https://cover.weixin.qq.com/" target="_blank" rel="noopener noreferrer">微信红包封面开放平台</a>核实资格、手机预览、提交审核并按平台要求购买和发放。本站无法发放微信红包封面。</p>
+</dialog>
+<dialog id="creator" aria-labelledby="creatorTitle">
+  <div class="sectionTitle">
+    <h2 id="creatorTitle" tabindex="-1" autofocus>AI 生成封面</h2>
+    <button class="close" aria-label="关闭生成窗口">×</button>
+  </div>
+  <div class="creation">
+    <figure>
+      <canvas id="sample" width="957" height="1278" role="img" aria-label="当前画风预览"></canvas>
+      <figcaption id="sampleName"></figcaption>
+    </figure>
+    <form id="artForm" autocomplete="off" novalidate>
+      <fieldset id="artFields">
+        <legend>选择画风</legend>
+        <div id="artStyles" role="group" aria-label="选择画风"></div>
+        <div class="line"><label for="idea">想画什么？</label><button type="button" class="textLink" id="copyIdea">复制绘图提示词</button></div>
+        <textarea id="idea" rows="3" maxlength="800" required></textarea>
+        <textarea id="manualPrompt" aria-label="完整绘图提示词" rows="3" readonly hidden></textarea>
+        <div class="serviceGrid">
+          <label>图片服务<select id="provider">
+            <option value="lino">LinoRoute</option>
+            <option value="openai">OpenAI</option>
+            <option value="custom">自定义兼容接口</option>
+          </select></label>
+          <label>图片模型<input id="model" type="text" spellcheck="false" maxlength="128" required></label>
+        </div>
+        <label id="baseField" hidden>API 基址<input id="base" type="url" spellcheck="false" placeholder="https://example.com/v1"></label>
+        <div id="keyField">
+          <div class="line"><label for="apiKey">API Key</label><a id="getKey" class="textLink" href="https://linoroute.com/" target="_blank" rel="noopener noreferrer">获取密钥 ↗</a></div>
+          <div class="secret"><input id="apiKey" type="password" autocomplete="off" spellcheck="false" autocapitalize="off" maxlength="2048" placeholder="仅在本次打开时使用"><button type="button" id="reveal">显示</button><button type="button" id="forget">清除</button></div>
+        </div>
+        <div class="line" id="dimensions"><label for="size">生成尺寸</label><select id="size">
+          <option value="1024x1536">1024 × 1536</option><option value="960x1280">960 × 1280</option><option value="1024x1024">1024 × 1024</option>
+        </select></div>
+      </fieldset>
+      <p id="privacy"></p>
+      <p id="aiNote" role="status"></p>
+      <a id="manualArt" class="textLink" hidden target="_blank" rel="noopener noreferrer">在新窗口打开生成图，保存后手动换画 ↗</a>
+      <div class="generateActions">
+        <button type="submit" id="makeArt" class="primary">生成一张</button>
+        <button type="button" class="ghost" id="stopArt" hidden>取消等待</button>
+        <button type="button" class="ghost" id="original" hidden>保存原图</button>
+        <button type="button" class="primary" id="useArt" hidden>调整并下载</button>
+      </div>
+    </form>
+  </div>
+</dialog>
+<dialog id="skill" class="info" aria-labelledby="skillTitle">
+  <div class="sectionTitle"><h2 id="skillTitle">安装 Skill</h2><button class="close" aria-label="关闭 Skill 说明">×</button></div>
+  <p>复制给支持 Agent Skills 的助手。运行脚本需要 Python 3.10 或更高版本，无需提供 API Key。</p>
+  <blockquote id="installation"></blockquote>
+  <div class="skillActions"><button id="copyInstall" class="primary">复制安装提示词</button><a id="skillPackage" href="hongbao-studio-skill.zip" download hidden>下载 Skill ZIP</a></div>
+  <h3>试用提示词</h3>
+  <blockquote id="prompt">请用 hongbao-studio 的「青山共月」为家人做一份试样，祝福语写「岁岁相守」。给我能离线预览的 HTML 和可再次导入的配方 JSON。</blockquote>
+  <button id="copy" class="ghost">复制试用提示词</button>
+  <p id="guideNote" role="status"></p>
+  <!--PORTAL_DOWNLOAD-->
+</dialog>
+<input type="file" id="recipeFile" accept=".json,application/json" hidden>
+<script type="application/json" id="state"><!--STUDIO_STATE--></script>
+<script>
+/*STUDIO_LOGIC*/
+</script>
+</body></html>

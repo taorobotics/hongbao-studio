@@ -1,0 +1,44 @@
+name: Test and publish Hongbao Studio
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Check CLI, local service and browser generation
+        run: |
+          python -m pip install --disable-pip-version-check "playwright>=1.54,<2" Pillow
+          python -B tests/check_skill.py
+          python -B tests/check_local_studio.py
+          python -B tests/check_generator.py
+      - name: Package the static page and Skill
+        run: python -B tools/package.py
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: output/site
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.publish.outputs.page_url }}
+    steps:
+      - name: Publish
+        id: publish
+        uses: actions/deploy-pages@v5
