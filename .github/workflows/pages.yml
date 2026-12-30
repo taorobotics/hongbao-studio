@@ -26,6 +26,19 @@ jobs:
           python -B tests/check_generator.py
       - name: Package the static page and Skill
         run: python -B tools/package.py
+      - name: Version the Skill download for cached Pages deployments
+        run: |
+          python - <<'PY'
+          from hashlib import sha256
+          from pathlib import Path
+          page = Path('output/site/index.html')
+          name = 'hongbao-studio-skill.zip'
+          version = sha256(page.with_name(name).read_bytes()).hexdigest()[:12]
+          html = page.read_text(encoding='utf-8')
+          link = f'href="{name}"'
+          assert html.count(link) == 1
+          page.write_text(html.replace(link, f'href="{name}?v={version}"'), encoding='utf-8')
+          PY
       - uses: actions/upload-pages-artifact@v5
         with:
           path: output/site

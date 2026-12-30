@@ -2,7 +2,7 @@
 
 2026 年 12 月 30 日　｜　暂用项目名 `hongbao-studio`　｜　首季「丁未集」
 
-> **实施更新**　岁笺已独立建仓，并加入 [Quizwink 开源工具箱](https://quizwink.com/)。[网站](https://quizwink.com/hongbao/)支持简体中文、繁體中文、English 和日本語。界面使用 Manrope 和 Noto Sans 系列字体。代码采用 MIT，素材范围见 [ASSETS.md](ASSETS.md)。下文保留最初规划作为历史记录，微信真机核对与正式审核仍待进行。
+> **实施更新**　岁笺已独立建仓，并加入 [Quizwink 开源工具箱](https://quizwink.com/)。[网站](https://hongbao.quizwink.com/)支持简体中文、繁體中文、English 和日本語。界面使用 Manrope 和 Noto Sans 系列字体。代码采用 MIT，素材范围见 [ASSETS.md](ASSETS.md)。下文保留最初规划作为历史记录，微信真机核对与正式审核仍待进行。
 
 > **生图与安装更新**　已实现[网页生图](README.md#generate)、本机密钥服务和[独立部署包](README.md#deploy)。安装面板现在分别提供安装与试用提示词。接口使用本地模拟服务验证，正式上游的生图权限、模型及计费仍需用实际账号核对。
 

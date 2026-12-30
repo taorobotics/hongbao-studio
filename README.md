@@ -1,11 +1,11 @@
 <h1 align="center">岁笺 · 羊年红包封面工坊</h1>
 
 <p align="center">
-  <a href="https://quizwink.com/hongbao/"><strong>在线制作</strong></a>　·　<a href="https://quizwink.com/hongbao/#generate">AI 生成封面</a>　·　<a href="https://quizwink.com/hongbao/#motion">动态封面</a>　·　<a href="https://quizwink.com/hongbao/#skill">安装 Skill</a>　·　<a href="#deploy">部署网站</a>
+  <a href="https://hongbao.quizwink.com/"><strong>在线制作</strong></a>　·　<a href="https://hongbao.quizwink.com/#generate">AI 生成封面</a>　·　<a href="https://hongbao.quizwink.com/#motion">动态封面</a>　·　<a href="https://hongbao.quizwink.com/#skill">安装 Skill</a>　·　<a href="#deploy">部署网站</a>
 </p>
 
 <p align="center">
-  <a href="https://taorobotics.github.io/hongbao-studio/">简体中文</a> · <a href="https://taorobotics.github.io/hongbao-studio/?lang=zh-Hant">繁體中文</a> · <a href="https://taorobotics.github.io/hongbao-studio/?lang=en">English</a> · <a href="https://taorobotics.github.io/hongbao-studio/?lang=ja">日本語</a>
+  <a href="https://hongbao.quizwink.com/">简体中文</a> · <a href="https://hongbao.quizwink.com/?lang=zh-Hant">繁體中文</a> · <a href="https://hongbao.quizwink.com/?lang=en">English</a> · <a href="https://hongbao.quizwink.com/?lang=ja">日本語</a>
 </p>
 
 <p align="center">
@@ -14,7 +14,7 @@
 </p>
 
 <p align="center">
-  <a href="https://quizwink.com/hongbao/"><img src="preview.png" width="1200" alt="岁笺 · 金角流云、青山共月、好柿临门三款羊年红包封面预览"></a>
+  <a href="https://hongbao.quizwink.com/"><img src="preview.png" width="1200" alt="岁笺 · 金角流云、青山共月、好柿临门三款羊年红包封面预览"></a>
 </p>
 
 <h3 align="center"><img src=".github/readme/rule-left.svg" width="58" alt="">&ensp;赞助商 · LinoRoute&ensp;<img src=".github/readme/rule-right.svg" width="58" alt=""></h3>
@@ -60,7 +60,7 @@
 
 ### 用 AI 生成一幅新画
 
-1. 打开[生成面板](index.html#generate)，选朱漆描金、青绿山水或羊毛针毡。改写画面描述，例如「雪后的梅树下，两只小羊凑在一起看一盏小灯」。点「复制绘图提示词」还可带到其他绘图平台使用。
+1. 打开[生成面板](https://hongbao.quizwink.com/#generate)，选朱漆描金、青绿山水或羊毛针毡。改写画面描述，例如「雪后的梅树下，两只小羊凑在一起看一盏小灯」。点「复制绘图提示词」还可带到其他绘图平台使用。
 2. 选择 LinoRoute、OpenAI 或自定义兼容接口，填入服务商提供的**图片模型 ID** 和有生图权限的 API Key。自定义地址可填写 `https://你的服务域名/v1` 或完整的 `/images/generations` 地址。确认目标域名与计费规则后，点「生成一张」。
 3. 满意后先点「保存原图」，再点「调整并下载」。检查主体是否被昵称、祝福和开钮遮挡，再下载 957 × 1278 的纯图 JPG。原始生图的尺寸和体积可能不适合直接提交微信。生成静态画稿后还可以用[动效脚本](#render-motion)制作个人版 MP4。
 
@@ -97,7 +97,7 @@ finally { Remove-Item -LiteralPath Env:HONGBAO_API_KEY }
 | --- | --- | --- |
 | [原版 MP4](skills/hongbao-studio/assets/motion/gilt.mp4) · [预览 GIF](skills/hongbao-studio/assets/motion/gilt-preview.gif) | [原版 MP4](skills/hongbao-studio/assets/motion/moon.mp4) · [预览 GIF](skills/hongbao-studio/assets/motion/moon-preview.gif) | [原版 MP4](skills/hongbao-studio/assets/motion/persimmon.mp4) · [预览 GIF](skills/hongbao-studio/assets/motion/persimmon-preview.gif) |
 
-在[网页的「动态」视图](index.html#motion)点画面播放或暂停。三个 MP4 均为 960 × 1280、24 帧/秒、3 秒、H.264、YUV 4:2:0，无音轨。上图是 270 × 360 的轻量 GIF。网页里的换画、取景和祝福只调整静态作品。想把动效套在自己的画上，见[动效制作](#render-motion)。
+在[网页的「动态」视图](https://hongbao.quizwink.com/#motion)点画面播放或暂停。三个 MP4 均为 960 × 1280、24 帧/秒、3 秒、H.264、YUV 4:2:0，无音轨。上图是 270 × 360 的轻量 GIF。网页里的换画、取景和祝福只调整静态作品。想把动效套在自己的画上，见[动效制作](#render-motion)。
 
 ### 静态试样
 
@@ -113,7 +113,7 @@ finally { Remove-Item -LiteralPath Env:HONGBAO_API_KEY }
 
 ## 03　交给 AI 助手继续编辑
 
-在[安装 Skill](index.html#skill)中分别复制安装和试用提示词。静态部署版提供独立 ZIP 并自动填入本站下载地址。离线时请将独立 ZIP 作为附件，或将项目文件夹作为助手的工作目录。
+在[安装 Skill](https://hongbao.quizwink.com/#skill)中分别复制安装和试用提示词。静态部署版提供独立 ZIP 并自动填入本站下载地址。离线时请将独立 ZIP 作为附件，或将项目文件夹作为助手的工作目录。
 
 **安装指令**
 
