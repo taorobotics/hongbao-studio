@@ -153,4 +153,3 @@ with sync_playwright() as p:
         try:all_errors.extend(check(b,name))
         finally:b.close()
     assert not all_errors,all_errors
-

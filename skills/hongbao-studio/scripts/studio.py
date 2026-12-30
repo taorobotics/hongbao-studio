@@ -55,7 +55,9 @@ def validate(r):
 def embed_asset(match):
     path = ASSETS / match.group(1)
     mime = {".svg": "image/svg+xml", ".woff2": "font/woff2"}[path.suffix]
-    return f"data:{mime};base64," + base64.b64encode(path.read_bytes()).decode("ascii")
+    # Normalize SVG line endings before encoding so Windows and Linux build the same page.
+    data = path.read_text(encoding="utf-8").encode("utf-8") if path.suffix == ".svg" else path.read_bytes()
+    return f"data:{mime};base64," + base64.b64encode(data).decode("ascii")
 
 
 def render(recipe=None, art=None, portal=False, hosted=False):
@@ -86,7 +88,7 @@ def render(recipe=None, art=None, portal=False, hosted=False):
     shell = shell.replace("</head>", '<script type="text/plain" id="font-licenses">' + credits + '</script>\n</head>')
     shell = shell.replace("<!--HOME-->", "../index.html" if portal else "https://quizwink.com/")
     download = '<p><a href="hongbao-studio.zip" download>下载源码和 Skill 压缩包</a></p>'
-    shell = shell.replace("<!--PORTAL_DOWNLOAD-->", download if portal else "")
+    shell = shell.replace("  <!--PORTAL_DOWNLOAD-->", download if portal else "")
     return shell.replace("/*STUDIO_LOGIC*/", js).replace("<!--STUDIO_STATE-->", payload)
 
 

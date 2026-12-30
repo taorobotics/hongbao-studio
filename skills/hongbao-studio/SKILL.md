@@ -41,4 +41,3 @@ python -X utf8 scripts/studio.py --template gilt --out gilt.mp4
 用户希望用自己的画制作动态素材时，完整源码包提供 `tools/motion/render.py`。在项目根目录运行 `python tools/motion/render.py --scene moon --art my-cover.jpg --out-dir my-loop`。需要 Python Playwright、Chrome、FFmpeg 和 ffprobe。以用户自己的竖版纯图为底，按构图调整同目录下的 JS 动效坐标，检查输出 MP4 的运动轨迹、首尾衔接和微信预览。独立 Skill 包只提供成片和网页，未包含渲染工具。
 
 在 `assets/templates.json` 增加一条记录。id 使用唯一的小写英文短名，ink 为题字色，base 为顶部留白色，两者用六位十六进制色值，bubbleY 用原画高度百分比表示气泡中心。维护对应的创作说明或 prompts.json。重新打包到新 HTML，检查静态视图、导出和配方回读。有视频时再检查动态播放。无需单独改网站列表。
-
